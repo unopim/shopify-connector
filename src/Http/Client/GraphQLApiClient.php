@@ -147,7 +147,7 @@ class GraphQLApiClient
 
         $results = [];
 
-        foreach (array_chunk($prepared, 20, true) as $chunk) {
+        foreach (array_chunk($prepared, 10, true) as $chunk) {
             $responses = Http::pool(function (Pool $pool) use ($chunk): array {
                 $requests = [];
 
@@ -155,7 +155,7 @@ class GraphQLApiClient
                     $requests[$key] = $pool->as($key)
                         ->withHeaders($this->getRequestHeaders())
                         ->timeout($this->options['timeout'] ?? 120)
-                        ->retry(3, 100)
+                        ->retry(3, 1000, throw: false)
                         ->send($req['method'], $req['url'], ['body' => $req['body']]);
                 }
 
