@@ -170,8 +170,9 @@ jobs:
           php artisan unopim:passport:install-preset
           php artisan db:seed --class=DiscardQaFixtureSeeder
           php artisan tinker tests/e2e-pw/scripts/seed-dpp-e2e.php
+          php artisan tinker tests/e2e-pw/scripts/seed-legacy-export-job.php
 
-          php artisan serve --host=0.0.0.0 --port=8000 > /tmp/server.log 2>&1 &
+          PHP_CLI_SERVER_WORKERS=6 php artisan serve --no-reload --host=0.0.0.0 --port=8000 > /tmp/server.log 2>&1 &
           php artisan queue:work --queue=webhooks,default,system,completeness,publication > /tmp/queue.log 2>&1 &
 
           echo "Waiting for server..."
@@ -240,6 +241,19 @@ jobs:
           SPEC="unopim/tests/e2e-pw/tests/02-configuration/magicAI-prompt-edit-suggestions.spec.js"
           if [ -f "$SPEC" ]; then
             sed -i "s|await page.reload({ waitUntil: 'networkidle' });|await openEdit(page, title);|" "$SPEC"
+          fi
+
+          ROLE_SPEC="unopim/tests/e2e-pw/tests/05-settings/role.spec.js"
+          if [ -f "$ROLE_SPEC" ]; then
+            node -e "
+              const fs = require('fs');
+              let s = fs.readFileSync('$ROLE_SPEC', 'utf8');
+              s = s.replace(
+                /await clickSave\(adminPage, 'Save Role'\);\s*await expect\(adminPage\.locator\('#app'\)\.getByText\(\/created successfully\/i\)\)\.toBeVisible\(\);/,
+                \"await clickSaveAndExpect(adminPage, 'Save Role', /created successfully/i);\"
+              );
+              fs.writeFileSync('$ROLE_SPEC', s);
+            "
           fi
 
       - name: Resolve core export ID for E2E
