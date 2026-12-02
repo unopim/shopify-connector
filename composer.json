@@ -2,17 +2,11 @@
     "name": "unopim/shopify-connector",
     "description": "A Shopify integration package for Unopim, enabling seamless product data synchronization between Unopim and Shopify.",
     "type": "library",
-    "license": "MIT",    
+    "license": "MIT",
     "authors": [
         {
             "name": "UnoPim",
             "email": "support@webkul.com"
-        }
-    ],
-    "repositories": [
-        {
-            "type": "vcs",
-            "url": "https://github.com/unopim/unopim-shopify-connector"
         }
     ],
     "autoload": {

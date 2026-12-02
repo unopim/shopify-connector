@@ -1,5 +1,7 @@
 # 3.0.3 ( 20 November 2026 )
 
+Final open-source version. This repository is archived; continue with [UnoPim Shopify Connector](https://unopim.com/extensions/unopim-shopify-connector/).
+
 ## Performance
 - Category export acceleration — optimized category/collection export by implementing concurrent HTTP request pooling and increasing the processing batch size.
 - Payload builder pre-warming — pre-warmed product and media mappings in memory and batch-verified Shopify GIDs in `CoreProductBulkPayloadBuilder` and `MediaBulkPayloadBuilder` to eliminate redundant database queries and API roundtrips during bulk payload generation.

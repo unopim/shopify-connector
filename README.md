@@ -2,10 +2,12 @@
 
 Effortlessly integrate your Shopify store with UnoPim for seamless product data management and synchronization. You can currently export catalogs, including categories and both simple and variant products, from UnoPim to Shopify.
 
-> [!TIP]
-> **Need more? Try [UnoPim Shopify Connector Pro](https://store.webkul.com/unopim-shopify-connector-pro.html).**
-> Pro adds real-time product sync, scheduled exports, Shopify catalogs and catalog prices, advanced export filters with attribute conditions, association mapping, external image and video URL mapping, and money and measurement metafield types.
-> This free connector already lists the Pro features inside UnoPim as locked, with an **Upgrade to Pro** link. Install the Pro package to unlock them.
+> [!WARNING]
+> **This repository is archived and no longer maintained.** This is the final open-source version. No further updates, bug fixes or support will be provided here, and issues and pull requests are closed.
+>
+> **Continue with [UnoPim Shopify Connector](https://unopim.com/extensions/unopim-shopify-connector/)**, the actively maintained edition. It includes everything in this package plus real-time product sync, scheduled exports, Shopify catalogs and catalog prices, advanced export filters, association mapping, external image and video URL mapping, money and measurement metafields, and ongoing compatibility with the latest UnoPim and Shopify API versions.
+>
+> Existing installs keep working with your current data: the maintained edition uses the same `Webkul\Shopify` namespace and database tables, so you can upgrade in place.
 
 ## Requiremenets:
 * **Unopim**: v3.1.x
